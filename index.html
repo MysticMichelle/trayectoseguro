@@ -1,0 +1,759 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>TrayectoSeguro — Maqueta MVP</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:opsz,wght@12..96,400..800&family=Source+Sans+3:wght@300..700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --ink:#0f1b2d; --ink2:#3d4d63; --ink3:#6b7a8f;
+  --bg:#f6f7f9; --card:#ffffff; --line:#e2e6ec;
+  --brand:#10514f; --brand2:#17807c; --brand-soft:#e6f2f1;
+  --ok:#1a7f4b; --ok-soft:#e6f4ec;
+  --mid:#b06f09; --mid-soft:#fdf1dd;
+  --hi:#b0362c; --hi-soft:#fbeae8;
+  --r:14px;
+}
+*{box-sizing:border-box}
+html,body{margin:0;padding:0}
+body{
+  font-family:'Source Sans 3',system-ui,sans-serif;
+  background:var(--bg); color:var(--ink);
+  font-size:16px; line-height:1.55;
+  -webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4,.brandfont{font-family:'Bricolage Grotesque','Source Sans 3',sans-serif;font-weight:700;letter-spacing:-.01em}
+h2{font-size:1.5rem;margin:0 0 .3rem}
+h3{font-size:1.12rem;margin:0 0 .5rem}
+p{margin:0 0 .8rem}
+a{color:var(--brand2)}
+
+/* ---------- barra superior ---------- */
+.topbar{background:var(--brand);color:#fff;padding:.7rem 1.1rem;display:flex;align-items:center;gap:.7rem;flex-wrap:wrap}
+.logo{display:flex;align-items:center;gap:.55rem;font-family:'Bricolage Grotesque',sans-serif;font-weight:700;font-size:1.18rem}
+.logo svg{flex:none}
+.demo-tag{margin-left:auto;font-size:.72rem;letter-spacing:.06em;text-transform:uppercase;background:rgba(255,255,255,.16);padding:.25rem .6rem;border-radius:999px}
+
+/* ---------- navegación ---------- */
+nav{background:var(--card);border-bottom:1px solid var(--line);position:sticky;top:0;z-index:20}
+.navinner{max-width:1080px;margin:0 auto;display:flex;overflow-x:auto;scrollbar-width:none}
+.navinner::-webkit-scrollbar{display:none}
+.tab{appearance:none;background:none;border:0;border-bottom:3px solid transparent;padding:.85rem 1.05rem;font:inherit;font-weight:600;color:var(--ink3);cursor:pointer;white-space:nowrap}
+.tab:hover{color:var(--ink)}
+.tab[aria-selected="true"]{color:var(--brand);border-bottom-color:var(--brand2)}
+
+main{max-width:1080px;margin:0 auto;padding:1.3rem 1.1rem 3rem}
+.screen{display:none;animation:fade .25s ease}
+.screen.on{display:block}
+@keyframes fade{from{opacity:0;transform:translateY(5px)}to{opacity:1;transform:none}}
+
+.card{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1.1rem}
+.card+.card{margin-top:.9rem}
+.muted{color:var(--ink3)}
+.small{font-size:.88rem}
+.xsmall{font-size:.79rem}
+.grid{display:grid;gap:.9rem}
+@media(min-width:720px){.g3{grid-template-columns:repeat(3,1fr)}.g2{grid-template-columns:1fr 1fr}.g25{grid-template-columns:1fr 1.3fr}}
+
+/* ---------- inicio ---------- */
+.hero{background:linear-gradient(135deg,#10514f,#1b6b63);color:#fff;border-radius:var(--r);padding:1.6rem 1.4rem}
+.hero h1{font-size:1.9rem;margin:0 0 .5rem;line-height:1.15}
+.hero p{margin:0;max-width:46ch;color:#d9ece9}
+.eje{display:inline-block;font-size:.74rem;text-transform:uppercase;letter-spacing:.07em;background:rgba(255,255,255,.17);padding:.25rem .65rem;border-radius:999px;margin-bottom:.7rem}
+.stat{background:var(--card);border:1px solid var(--line);border-radius:var(--r);padding:1rem}
+.stat .n{font-family:'Bricolage Grotesque',sans-serif;font-size:2rem;font-weight:700;color:var(--brand);line-height:1}
+.stat .l{font-size:.9rem;color:var(--ink2);margin-top:.3rem}
+.stat .s{font-size:.75rem;color:var(--ink3);margin-top:.45rem}
+.steps{counter-reset:s;display:grid;gap:.7rem;margin:0;padding:0;list-style:none}
+.steps li{counter-increment:s;display:flex;gap:.8rem;align-items:flex-start}
+.steps li::before{content:counter(s);flex:none;width:28px;height:28px;border-radius:50%;background:var(--brand-soft);color:var(--brand);font-weight:700;display:grid;place-items:center;font-size:.9rem}
+
+/* ---------- formularios ---------- */
+label{display:block;font-weight:600;font-size:.88rem;margin-bottom:.28rem;color:var(--ink2)}
+select,input[type=text],textarea{
+  width:100%;padding:.6rem .7rem;border:1px solid var(--line);border-radius:9px;
+  font:inherit;background:#fff;color:var(--ink)
+}
+select:focus,input:focus,textarea:focus,button:focus-visible{outline:2px solid var(--brand2);outline-offset:1px}
+.field{margin-bottom:.8rem}
+.btn{
+  appearance:none;border:0;background:var(--brand);color:#fff;font:inherit;font-weight:600;
+  padding:.65rem 1.15rem;border-radius:9px;cursor:pointer
+}
+.btn:hover{background:var(--brand2)}
+.btn.sec{background:#fff;color:var(--brand);border:1px solid var(--line)}
+.chips{display:flex;flex-wrap:wrap;gap:.45rem}
+.chip{appearance:none;font:inherit;font-size:.87rem;border:1px solid var(--line);background:#fff;color:var(--ink2);padding:.4rem .75rem;border-radius:999px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brand-soft);border-color:var(--brand2);color:var(--brand);font-weight:600}
+.slider{width:100%}
+
+/* ---------- riesgo ---------- */
+.badge{display:inline-flex;align-items:center;gap:.35rem;font-size:.8rem;font-weight:700;padding:.22rem .6rem;border-radius:999px}
+.b-ok{background:var(--ok-soft);color:var(--ok)}
+.b-mid{background:var(--mid-soft);color:var(--mid)}
+.b-hi{background:var(--hi-soft);color:var(--hi)}
+.dot{width:9px;height:9px;border-radius:50%;background:currentColor;flex:none}
+
+.route{border:1px solid var(--line);border-radius:12px;padding:.9rem;background:#fff;margin-bottom:.7rem;cursor:pointer;text-align:left;width:100%;font:inherit;display:block}
+.route[aria-pressed="true"]{border-color:var(--brand2);box-shadow:0 0 0 2px var(--brand-soft)}
+.route .top{display:flex;justify-content:space-between;align-items:center;gap:.6rem;flex-wrap:wrap}
+.route .name{font-weight:700;font-family:'Bricolage Grotesque',sans-serif}
+.meter{height:7px;border-radius:99px;background:#eef1f4;overflow:hidden;margin-top:.6rem}
+.meter i{display:block;height:100%;border-radius:99px}
+
+.seg{display:flex;align-items:flex-start;gap:.65rem;padding:.55rem 0;border-top:1px dashed var(--line)}
+.seg:first-child{border-top:0}
+.seg .sq{width:12px;height:12px;border-radius:3px;margin-top:.34rem;flex:none}
+
+table{width:100%;border-collapse:collapse;font-size:.9rem}
+th,td{text-align:left;padding:.5rem .55rem;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-size:.78rem;text-transform:uppercase;letter-spacing:.04em;color:var(--ink3)}
+
+/* ---------- pipeline IA ---------- */
+.pipe{display:grid;gap:.5rem;margin-top:.9rem}
+.pstep{display:flex;gap:.65rem;align-items:flex-start;padding:.6rem .7rem;border-radius:10px;background:#f8fafb;border:1px solid var(--line);opacity:.35;transition:opacity .3s}
+.pstep.on{opacity:1}
+.pstep .ic{flex:none;width:26px;height:26px;border-radius:7px;background:var(--brand-soft);color:var(--brand);display:grid;place-items:center;font-size:.72rem;font-weight:700}
+.svc{font-size:.72rem;color:var(--brand2);font-weight:700;letter-spacing:.02em}
+
+.feed{display:grid;gap:.6rem}
+.item{border:1px solid var(--line);border-radius:11px;padding:.75rem .85rem;background:#fff}
+.item .h{display:flex;justify-content:space-between;gap:.5rem;align-items:baseline;flex-wrap:wrap}
+
+.note{background:#fff8e8;border:1px solid #f0dfbb;border-radius:11px;padding:.8rem .9rem;font-size:.9rem}
+.srcbox{border:1px solid var(--line);border-radius:11px;padding:.8rem .9rem;background:#fff}
+.srcbox .when{font-size:.78rem;color:var(--ink3)}
+
+footer{border-top:1px solid var(--line);background:#fff;padding:1.3rem 1.1rem;color:var(--ink3);font-size:.84rem}
+.footin{max-width:1080px;margin:0 auto}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
+</style>
+</head>
+<body>
+
+<header class="topbar">
+  <div class="logo">
+    <svg width="24" height="24" viewBox="0 0 24 24" fill="none" aria-hidden="true">
+      <path d="M12 2.5 4 5.6v5.8c0 4.7 3.3 8.5 8 10.1 4.7-1.6 8-5.4 8-10.1V5.6L12 2.5Z" stroke="#fff" stroke-width="1.6" stroke-linejoin="round"/>
+      <path d="M8.6 12.2h2.1l1.1-2.6 1.3 4 .9-1.4h1.6" stroke="#9fe0d6" stroke-width="1.6" stroke-linecap="round" stroke-linejoin="round"/>
+    </svg>
+    TrayectoSeguro
+  </div>
+  <span class="demo-tag">Maqueta conceptual</span>
+</header>
+
+<nav>
+  <div class="navinner" role="tablist">
+    <button class="tab" role="tab" aria-selected="true" data-s="inicio">Inicio</button>
+    <button class="tab" role="tab" aria-selected="false" data-s="consulta">Consultar ruta</button>
+    <button class="tab" role="tab" aria-selected="false" data-s="reportar">Reportar</button>
+    <button class="tab" role="tab" aria-selected="false" data-s="rutas">Mis rutas</button>
+    <button class="tab" role="tab" aria-selected="false" data-s="datos">Datos abiertos</button>
+  </div>
+</nav>
+
+<main>
+
+<!-- ============ INICIO ============ -->
+<section class="screen on" id="inicio">
+  <div class="hero">
+    <span class="eje">Eje: Transparencia y acceso a la información</span>
+    <h1>La información pública de seguridad existe. Falta que se entienda.</h1>
+    <p>TrayectoSeguro traduce los datos abiertos de delitos de la Fiscalía de la CDMX y del SESNSP
+       en una respuesta concreta: qué tan riesgoso es el camino que vas a hacer, a la hora en que lo vas a hacer.</p>
+  </div>
+
+  <div class="grid g3" style="margin-top:.9rem">
+    <div class="stat">
+      <div class="n">63.4%</div>
+      <div class="l">se siente insegura en la calle</div>
+      <div class="s">ENSU, INEGI · junio 2026</div>
+    </div>
+    <div class="stat">
+      <div class="n">62.4%</div>
+      <div class="l">se siente insegura en el transporte público</div>
+      <div class="s">ENSU, INEGI · junio 2026</div>
+    </div>
+    <div class="stat">
+      <div class="n">31.0%</div>
+      <div class="l">de los hogares tuvo una víctima de delito en el primer semestre</div>
+      <div class="s">ENSU, INEGI · junio 2026</div>
+    </div>
+  </div>
+
+  <div class="card" style="margin-top:.9rem">
+    <h2>El problema que atiende</h2>
+    <p>Los datos de delitos son públicos y están georreferenciados, pero viven en portales de datos abiertos
+       como archivos CSV de millones de filas. Para leerlos hay que saber descargar, filtrar y cruzar tablas.
+       En la práctica, la información que podría prevenir un delito no llega a quien la necesita,
+       en el momento en que la necesita.</p>
+    <p class="small muted" style="margin:0">Además, las cifras del portal de la CDMX y las del SESNSP no coinciden:
+       se publican con criterios de homologación distintos. La plataforma muestra esa diferencia en lugar de esconderla.</p>
+  </div>
+
+  <div class="grid g2" style="margin-top:.9rem">
+    <div class="card">
+      <h3>Cómo funciona</h3>
+      <ol class="steps">
+        <li><div><b>Se descargan los datos oficiales.</b> <span class="muted small">Cada día, de forma automática.</span></div></li>
+        <li><div><b>Se calcula el riesgo por zona y hora.</b> <span class="muted small">Un modelo agrupa zonas con patrones parecidos.</span></div></li>
+        <li><div><b>Tú consultas tu ruta.</b> <span class="muted small">Origen, destino y hora.</span></div></li>
+        <li><div><b>Reportas y recibes alertas.</b> <span class="muted small">Lo que la comunidad ve hoy, no solo lo que se denunció hace meses.</span></div></li>
+      </ol>
+    </div>
+    <div class="card">
+      <h3>Para quién es</h3>
+      <table>
+        <tr><td><b>Estudiantes y trabajadores</b></td><td class="muted">que se trasladan diario en la ZMVM, de noche o de madrugada</td></tr>
+        <tr><td><b>Mujeres</b></td><td class="muted">que ajustan su ruta y su horario por seguridad</td></tr>
+        <tr><td><b>Personas que no leen datos</b></td><td class="muted">y necesitan la información en lenguaje claro</td></tr>
+        <tr><td><b>Organizaciones y autoridades</b></td><td class="muted">que ocupan datos agregados para prevención</td></tr>
+      </table>
+    </div>
+  </div>
+
+  <div class="note" style="margin-top:.9rem">
+    <b>Esto es una maqueta conceptual.</b> Las pantallas muestran el flujo de uso de la plataforma propuesta.
+    Las cifras de riesgo, los reportes y las gráficas son <b>datos simulados</b> para ilustrar el funcionamiento;
+    no provienen de una consulta real a los portales oficiales. Las estadísticas de percepción citadas arriba sí son reales (INEGI, ENSU).
+  </div>
+</section>
+
+<!-- ============ CONSULTA ============ -->
+<section class="screen" id="consulta">
+  <h2>Consultar una ruta</h2>
+  <p class="muted small">Elige de dónde sales, a dónde vas y a qué hora. El riesgo cambia con la hora.</p>
+
+  <div class="grid g25">
+    <div class="card">
+      <div class="field">
+        <label for="orig">Salgo de</label>
+        <select id="orig"></select>
+      </div>
+      <div class="field">
+        <label for="dest">Voy a</label>
+        <select id="dest"></select>
+      </div>
+      <div class="field">
+        <label for="hora">Hora de salida: <span id="horaTxt" style="color:var(--brand);font-weight:700">20:00</span></label>
+        <input class="slider" type="range" id="hora" min="0" max="23" value="20">
+        <div class="xsmall muted" style="display:flex;justify-content:space-between"><span>00:00</span><span>12:00</span><span>23:00</span></div>
+      </div>
+      <div class="field">
+        <label>Día</label>
+        <div class="chips" id="dias"></div>
+      </div>
+      <button class="btn" id="calc" style="width:100%">Ver riesgo de la ruta</button>
+      <p class="xsmall muted" style="margin:.7rem 0 0">El cálculo usa el historial oficial de delitos de la zona más los reportes ciudadanos recientes.</p>
+    </div>
+
+    <div>
+      <div class="card">
+        <div style="display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:.4rem">
+          <h3 style="margin:0">Opciones de ruta</h3>
+          <span class="xsmall muted" id="ctxTxt"></span>
+        </div>
+        <div id="routes" style="margin-top:.8rem"></div>
+      </div>
+
+      <div class="card">
+        <h3>Mapa del trayecto</h3>
+        <div id="mapWrap"></div>
+        <div class="chips" style="margin-top:.6rem">
+          <span class="badge b-ok"><i class="dot"></i>Riesgo bajo</span>
+          <span class="badge b-mid"><i class="dot"></i>Riesgo medio</span>
+          <span class="badge b-hi"><i class="dot"></i>Riesgo alto</span>
+        </div>
+      </div>
+
+      <div class="card">
+        <h3>Por qué sale ese resultado</h3>
+        <div id="detalle"></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ REPORTAR ============ -->
+<section class="screen" id="reportar">
+  <h2>Reportar un incidente</h2>
+  <p class="muted small">Tu reporte se publica sin tu nombre y sirve para avisar a quien va a pasar por ahí.</p>
+
+  <div class="grid g2">
+    <div class="card">
+      <div class="field">
+        <label>¿Qué pasó?</label>
+        <div class="chips" id="cats"></div>
+      </div>
+      <div class="field">
+        <label for="desc">Cuéntalo en tus palabras</label>
+        <textarea id="desc" rows="3" placeholder="Ej. Dos personas en moto asaltaron a alguien afuera de la estación; no hay luz en esa esquina."></textarea>
+      </div>
+      <div class="field">
+        <label for="lug">¿Dónde?</label>
+        <select id="lug"></select>
+      </div>
+      <div class="field">
+        <label for="foto">Foto (opcional)</label>
+        <input type="file" id="foto" accept="image/*">
+        <p class="xsmall muted" style="margin:.35rem 0 0">La foto se revisa automáticamente antes de publicarse.</p>
+      </div>
+      <button class="btn" id="enviar" style="width:100%">Enviar reporte</button>
+    </div>
+
+    <div class="card">
+      <h3>Qué pasa con tu reporte</h3>
+      <p class="small muted">Así lo procesa la plataforma, paso a paso:</p>
+      <div class="pipe" id="pipe"></div>
+      <div id="resultadoRep"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Reportes recientes cerca de ti</h3>
+    <div class="feed" id="feed"></div>
+  </div>
+</section>
+
+<!-- ============ MIS RUTAS ============ -->
+<section class="screen" id="rutas">
+  <h2>Mis rutas y alertas</h2>
+  <p class="muted small">Guarda los trayectos que haces siempre. Si pasa algo cerca, te avisamos.</p>
+
+  <div class="grid g2">
+    <div>
+      <div class="card">
+        <h3>Rutas guardadas</h3>
+        <div id="saved"></div>
+      </div>
+      <div class="card">
+        <h3>Trayecto compartido</h3>
+        <p class="small">Comparte tu ubicación en vivo con alguien de confianza mientras viajas.
+           Se deja de compartir sola al llegar.</p>
+        <div id="shareBox"></div>
+      </div>
+    </div>
+
+    <div class="card">
+      <h3>Alertas recientes</h3>
+      <div class="feed" id="alerts"></div>
+      <p class="xsmall muted" style="margin-top:.8rem">Las alertas se generan cuando un reporte confirmado cae a menos de 500 m de una ruta guardada.</p>
+    </div>
+  </div>
+</section>
+
+<!-- ============ DATOS ABIERTOS ============ -->
+<section class="screen" id="datos">
+  <h2>Panel de datos abiertos</h2>
+  <p class="muted small">De dónde sale cada cifra, cuándo se actualizó y qué tan confiable es. Esta pantalla es el corazón del eje de transparencia.</p>
+
+  <div class="card">
+    <h3>Fuentes que alimentan la plataforma</h3>
+    <div class="grid g2" style="margin-top:.6rem">
+      <div class="srcbox">
+        <b>Víctimas en carpetas de investigación</b>
+        <div class="when">Fiscalía General de Justicia de la CDMX · Portal de Datos Abiertos</div>
+        <p class="small" style="margin:.45rem 0 .3rem">Registros georreferenciados por fecha, hora, delito y colonia.</p>
+        <a class="small" href="https://datos.cdmx.gob.mx/" target="_blank" rel="noopener">datos.cdmx.gob.mx</a>
+      </div>
+      <div class="srcbox">
+        <b>Incidencia delictiva municipal</b>
+        <div class="when">Secretariado Ejecutivo del Sistema Nacional de Seguridad Pública · mensual</div>
+        <p class="small" style="margin:.45rem 0 .3rem">Permite cubrir los municipios del Estado de México.</p>
+        <a class="small" href="https://www.gob.mx/sesnsp" target="_blank" rel="noopener">gob.mx/sesnsp</a>
+      </div>
+    </div>
+    <div class="note" style="margin-top:.8rem">
+      <b>Advertencia que la plataforma muestra siempre:</b> las cifras de la CDMX y las del SESNSP no coinciden
+      porque se elaboran con criterios de homologación distintos, y muchos delitos nunca se denuncian.
+      El riesgo que aquí se muestra es una <b>estimación</b>, no un conteo completo de lo que ocurre.
+    </div>
+  </div>
+
+  <div class="grid g2">
+    <div class="card">
+      <h3>Delitos por hora del día</h3>
+      <p class="xsmall muted">Distribución de los registros de la zona seleccionada. Datos simulados.</p>
+      <div id="chartHora"></div>
+    </div>
+    <div class="card">
+      <h3>Zonas con más registros</h3>
+      <p class="xsmall muted">Top de colonias por número de registros. Datos simulados.</p>
+      <div id="chartZona"></div>
+    </div>
+  </div>
+
+  <div class="card">
+    <h3>Cómo se construye el índice de riesgo</h3>
+    <table>
+      <thead><tr><th>Insumo</th><th>Peso</th><th>Por qué</th></tr></thead>
+      <tbody>
+        <tr><td>Historial oficial de delitos en la zona</td><td>50%</td><td>Es la base estadística más amplia y verificable</td></tr>
+        <tr><td>Franja horaria del trayecto</td><td>25%</td><td>El mismo lugar no tiene el mismo riesgo a las 8:00 que a las 23:00</td></tr>
+        <tr><td>Reportes ciudadanos confirmados (30 días)</td><td>15%</td><td>Capta lo que no se denuncia</td></tr>
+        <tr><td>Contexto del tramo</td><td>10%</td><td>Alumbrado, afluencia de personas, tipo de vialidad</td></tr>
+      </tbody>
+    </table>
+    <p class="xsmall muted" style="margin-top:.7rem">La fórmula es pública a propósito: si la gente va a tomar decisiones con este número, tiene derecho a saber cómo se calcula.</p>
+  </div>
+</section>
+
+</main>
+
+<footer>
+  <div class="footin">
+    <p style="margin:0 0 .35rem"><b>TrayectoSeguro</b> — maqueta MVP del proyecto final de Temas Selectos de Computación I (Cómputo en la nube), Grupo 1703, FES Acatlán, UNAM.</p>
+    <p style="margin:0 0 .35rem">Eje temático: Transparencia y acceso a la información. Equipo: Déciga Torres Melanie · Heredia Oliver de Yahvé · Moctezuma Isidro Michelle.</p>
+    <p style="margin:0">Prototipo sin backend real. Los datos de riesgo, reportes y gráficas son simulados y están marcados como tales.</p>
+  </div>
+</footer>
+
+<script>
+(function(){
+"use strict";
+
+/* ---------------- navegación ---------------- */
+var tabs=[].slice.call(document.querySelectorAll('.tab'));
+tabs.forEach(function(t){
+  t.addEventListener('click',function(){
+    tabs.forEach(function(x){x.setAttribute('aria-selected','false')});
+    t.setAttribute('aria-selected','true');
+    document.querySelectorAll('.screen').forEach(function(s){s.classList.remove('on')});
+    document.getElementById(t.dataset.s).classList.add('on');
+    window.scrollTo({top:0,behavior:'smooth'});
+  });
+});
+
+/* ---------------- datos simulados ---------------- */
+var LUGARES=["Naucalpan (Centro)","FES Acatlán","Metro Cuatro Caminos","Tlalnepantla (Centro)","Ecatepec (San Cristóbal)","Azcapotzalco","Centro Histórico","Ciudad Universitaria"];
+
+// tramos con su riesgo base (0-100) y las horas en que se agrava
+var TRAMOS=[
+ {n:"Av. Gustavo Baz",       t:"avenida principal",        base:34, noche:22, nota:"Mucho tráfico, poca banqueta iluminada"},
+ {n:"Puente peatonal Río Hondo", t:"puente peatonal",      base:52, noche:30, nota:"Tramo cerrado, sin salida alterna"},
+ {n:"Paradero Cuatro Caminos",   t:"paradero de transporte", base:48, noche:26, nota:"Alta concentración de personas y de carteras"},
+ {n:"Calles internas Col. San Rafael", t:"calles locales",  base:30, noche:24, nota:"Alumbrado intermitente"},
+ {n:"Av. Lomas Verdes",      t:"avenida principal",        base:22, noche:14, nota:"Vialidad abierta y vigilada"},
+ {n:"Andador Periférico Norte", t:"andador",               base:58, noche:28, nota:"Pocos negocios abiertos de noche"},
+ {n:"Circuito interior del campus", t:"vialidad interna",   base:12, noche:10, nota:"Acceso controlado"},
+ {n:"Base de microbuses",    t:"paradero de transporte",   base:44, noche:25, nota:"Robo a transeúnte frecuente"},
+ {n:"Av. Hidalgo",           t:"avenida principal",        base:28, noche:18, nota:"Comercio abierto hasta tarde"},
+ {n:"Calle Mariano Escobedo",t:"calle secundaria",         base:36, noche:22, nota:"Zona con reportes recientes"}
+];
+
+// factor por hora: madrugada y noche más altos
+function factorHora(h){
+  var f=[1.22,1.26,1.28,1.20,1.05,0.80,0.68,0.70,0.72,0.74,0.76,0.80,
+         0.84,0.88,0.92,0.96,1.00,1.06,1.12,1.18,1.26,1.30,1.28,1.25];
+  return f[h];
+}
+var DIAS=["Lun a jue","Viernes","Sábado","Domingo"];
+var factorDia={0:1.0,1:1.12,2:1.08,3:0.92};
+
+var estado={orig:0,dest:1,hora:20,dia:0,rutaSel:0,rutas:[]};
+
+/* ---------------- construcción de rutas ---------------- */
+function hash(a,b,k){ return (a*7 + b*13 + k*29) % TRAMOS.length; }
+
+function construirRutas(){
+  var o=estado.orig, d=estado.dest;
+  var fh=factorHora(estado.hora)*factorDia[estado.dia];
+
+  function arma(nombre, idxs, minutos, etiqueta){
+    var segs=idxs.map(function(i){
+      var t=TRAMOS[i];
+      var r=Math.round(Math.min(97,(t.base + (fh>1?t.noche*(fh-1)*2.2:0))*fh));
+      return {n:t.n,t:t.t,nota:t.nota,r:r};
+    });
+    var prom=Math.round(segs.reduce(function(s,x){return s+x.r},0)/segs.length);
+    return {nombre:nombre,segs:segs,min:minutos,riesgo:prom,etiqueta:etiqueta};
+  }
+
+  var iA=[hash(o,d,1),hash(o,d,2),hash(o,d,3),hash(o,d,4)];
+  var iB=[hash(o,d,5),4,hash(o,d,7),6];
+  // evita repetir el mismo tramo dentro de una ruta
+  iA=iA.filter(function(v,i,a){return a.indexOf(v)===i});
+  iB=iB.filter(function(v,i,a){return a.indexOf(v)===i});
+  while(iA.length<4){ iA.push((iA[iA.length-1]+3)%TRAMOS.length); iA=iA.filter(function(v,i,a){return a.indexOf(v)===i}); }
+  while(iB.length<4){ iB.push((iB[iB.length-1]+5)%TRAMOS.length); iB=iB.filter(function(v,i,a){return a.indexOf(v)===i}); }
+
+  var base=18+((o+d)*3)%14;
+  estado.rutas=[
+    arma("Ruta más rápida", iA, base, "La que te daría cualquier app de mapas"),
+    arma("Ruta sugerida", iB, base+7, "Un poco más larga, menos tramos de riesgo alto")
+  ];
+  // si la rápida resultara menos riesgosa, se ordena por riesgo
+  estado.rutas.sort(function(a,b){return a.riesgo-b.riesgo});
+  estado.rutas[0].etiqueta = "Recomendada por la plataforma";
+  if(estado.rutas[1]) estado.rutas[1].etiqueta = "Alternativa más " + (estado.rutas[1].min<estado.rutas[0].min?"rápida":"larga");
+  estado.rutaSel=0;
+}
+
+function nivel(r){ return r<35?{c:'ok',t:'Riesgo bajo'}:r<60?{c:'mid',t:'Riesgo medio'}:{c:'hi',t:'Riesgo alto'}; }
+function colorDe(c){ return c==='ok'?'#1a7f4b':c==='mid'?'#d08700':'#b0362c'; }
+
+/* ---------------- render consulta ---------------- */
+function pintarRutas(){
+  var cont=document.getElementById('routes'); cont.innerHTML='';
+  estado.rutas.forEach(function(r,i){
+    var nv=nivel(r.riesgo);
+    var b=document.createElement('button');
+    b.className='route'; b.setAttribute('aria-pressed', i===estado.rutaSel?'true':'false');
+    b.innerHTML='<div class="top"><span class="name">'+r.nombre+'</span>'+
+      '<span class="badge b-'+nv.c+'"><i class="dot"></i>'+nv.t+' · '+r.riesgo+'/100</span></div>'+
+      '<div class="small muted" style="margin-top:.25rem">'+r.min+' min aprox. · '+r.segs.length+' tramos · '+r.etiqueta+'</div>'+
+      '<div class="meter"><i style="width:'+r.riesgo+'%;background:'+colorDe(nv.c)+'"></i></div>';
+    b.addEventListener('click',function(){ estado.rutaSel=i; pintarRutas(); pintarMapa(); pintarDetalle(); });
+    cont.appendChild(b);
+  });
+  document.getElementById('ctxTxt').textContent=
+    LUGARES[estado.orig]+' → '+LUGARES[estado.dest]+' · '+String(estado.hora).padStart(2,'0')+':00 · '+DIAS[estado.dia];
+}
+
+function pintarMapa(){
+  var r=estado.rutas[estado.rutaSel];
+  var n=r.segs.length, W=680, H=230, pad=52;
+  var step=(W-pad*2)/(n);
+  var ys=[150,96,142,88,130];
+  var pts=[];
+  for(var i=0;i<=n;i++) pts.push({x:pad+step*i, y:ys[i%ys.length]});
+
+  var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="Mapa esquemático del trayecto con los tramos coloreados por nivel de riesgo">';
+  // retícula de calles
+  s+='<rect x="0" y="0" width="'+W+'" height="'+H+'" fill="#f3f5f7"/>';
+  for(var gx=30;gx<W;gx+=46) s+='<line x1="'+gx+'" y1="14" x2="'+gx+'" y2="'+(H-14)+'" stroke="#e4e8ed" stroke-width="7"/>';
+  for(var gy=34;gy<H-10;gy+=42) s+='<line x1="14" y1="'+gy+'" x2="'+(W-14)+'" y2="'+gy+'" stroke="#e4e8ed" stroke-width="7"/>';
+
+  // tramos
+  r.segs.forEach(function(sg,i){
+    var nv=nivel(sg.r), c=colorDe(nv.c);
+    var a=pts[i], b=pts[i+1];
+    s+='<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="#fff" stroke-width="12" stroke-linecap="round"/>';
+    s+='<line x1="'+a.x+'" y1="'+a.y+'" x2="'+b.x+'" y2="'+b.y+'" stroke="'+c+'" stroke-width="7" stroke-linecap="round"/>';
+    var mx=(a.x+b.x)/2, my=(a.y+b.y)/2;
+    s+='<circle cx="'+mx+'" cy="'+my+'" r="11" fill="#fff" stroke="'+c+'" stroke-width="2"/>';
+    s+='<text x="'+mx+'" y="'+(my+4)+'" text-anchor="middle" font-size="11" font-weight="700" fill="'+c+'" font-family="Source Sans 3, sans-serif">'+(i+1)+'</text>';
+  });
+  // origen y destino
+  s+='<circle cx="'+pts[0].x+'" cy="'+pts[0].y+'" r="9" fill="#10514f"/>';
+  s+='<text x="'+pts[0].x+'" y="'+(pts[0].y+26)+'" text-anchor="middle" font-size="11" fill="#3d4d63" font-family="Source Sans 3, sans-serif">Salida</text>';
+  var last=pts[n];
+  s+='<circle cx="'+last.x+'" cy="'+last.y+'" r="9" fill="#10514f"/>';
+  s+='<path d="M'+(last.x-4)+' '+(last.y)+' l3 3 l6 -7" stroke="#fff" stroke-width="2" fill="none" stroke-linecap="round"/>';
+  s+='<text x="'+last.x+'" y="'+(last.y-18)+'" text-anchor="middle" font-size="11" fill="#3d4d63" font-family="Source Sans 3, sans-serif">Llegada</text>';
+  s+='</svg>';
+  document.getElementById('mapWrap').innerHTML=s;
+}
+
+function pintarDetalle(){
+  var r=estado.rutas[estado.rutaSel];
+  var h=String(estado.hora).padStart(2,'0')+':00';
+  var html='<p class="small muted">Tramos de <b>'+r.nombre.toLowerCase()+'</b> a las '+h+':</p>';
+  r.segs.forEach(function(sg,i){
+    var nv=nivel(sg.r), c=colorDe(nv.c);
+    html+='<div class="seg"><span class="sq" style="background:'+c+'"></span><div>'+
+      '<b>'+(i+1)+'. '+sg.n+'</b> <span class="badge b-'+nv.c+'" style="margin-left:.3rem"><i class="dot"></i>'+sg.r+'/100</span>'+
+      '<div class="small muted">'+sg.t+' — '+sg.nota+'</div></div></div>';
+  });
+  var peor=r.segs.slice().sort(function(a,b){return b.r-a.r})[0];
+  html+='<div class="note" style="margin-top:.8rem"><b>Lo que más pesa:</b> el tramo «'+peor.n+'» ('+peor.t+'). '+
+    'A las '+h+' concentra la mayor parte del riesgo de esta ruta. Si puedes, cruza ese tramo acompañada o toma la alternativa.</div>';
+  document.getElementById('detalle').innerHTML=html;
+}
+
+function recalcular(){ construirRutas(); pintarRutas(); pintarMapa(); pintarDetalle(); }
+
+/* ---------------- controles consulta ---------------- */
+var selO=document.getElementById('orig'), selD=document.getElementById('dest');
+LUGARES.forEach(function(l,i){
+  var a=document.createElement('option'); a.value=i; a.textContent=l; selO.appendChild(a);
+  var b=document.createElement('option'); b.value=i; b.textContent=l; selD.appendChild(b);
+});
+selO.value=0; selD.value=1;
+selO.addEventListener('change',function(){ estado.orig=+this.value; if(estado.orig===estado.dest){estado.dest=(estado.dest+1)%LUGARES.length; selD.value=estado.dest;} recalcular(); });
+selD.addEventListener('change',function(){ estado.dest=+this.value; if(estado.orig===estado.dest){estado.orig=(estado.orig+1)%LUGARES.length; selO.value=estado.orig;} recalcular(); });
+
+var sl=document.getElementById('hora');
+sl.addEventListener('input',function(){
+  estado.hora=+this.value;
+  document.getElementById('horaTxt').textContent=String(estado.hora).padStart(2,'0')+':00';
+  recalcular();
+});
+
+var cd=document.getElementById('dias');
+DIAS.forEach(function(d,i){
+  var b=document.createElement('button');
+  b.className='chip'; b.type='button'; b.textContent=d; b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.addEventListener('click',function(){
+    estado.dia=i;
+    [].slice.call(cd.children).forEach(function(x,j){x.setAttribute('aria-pressed', j===i?'true':'false')});
+    recalcular();
+  });
+  cd.appendChild(b);
+});
+document.getElementById('calc').addEventListener('click',recalcular);
+recalcular();
+
+/* ---------------- reportar ---------------- */
+var CATS=["Asalto","Acoso","Robo en transporte","Sin alumbrado","Zona insegura","Otro"];
+var catSel=0;
+var cc=document.getElementById('cats');
+CATS.forEach(function(c,i){
+  var b=document.createElement('button');
+  b.className='chip'; b.type='button'; b.textContent=c; b.setAttribute('aria-pressed', i===0?'true':'false');
+  b.addEventListener('click',function(){
+    catSel=i;
+    [].slice.call(cc.children).forEach(function(x,j){x.setAttribute('aria-pressed', j===i?'true':'false')});
+  });
+  cc.appendChild(b);
+});
+var selL=document.getElementById('lug');
+TRAMOS.forEach(function(t,i){ var o=document.createElement('option'); o.value=i; o.textContent=t.n; selL.appendChild(o); });
+
+var PASOS=[
+ {s:"Cloud Run",             t:"Se recibe el reporte", d:"El microservicio de reportes valida el formulario."},
+ {s:"Cloud Storage",         t:"Se guarda la foto",    d:"La imagen va a un bucket privado, separada del texto."},
+ {s:"Cloud Vision API",      t:"Se revisa la imagen",  d:"SafeSearch descarta fotos con contenido explícito antes de publicarla."},
+ {s:"Cloud Natural Language",t:"Se lee el texto",      d:"Se clasifica el tipo de incidente y se detecta lenguaje ofensivo o datos personales."},
+ {s:"Firestore",             t:"Se publica sin tu nombre", d:"El reporte queda disponible para quien consulte esa zona."},
+ {s:"Pub/Sub",               t:"Se avisa a quien pasa por ahí", d:"Se emite un evento y se notifica a las rutas guardadas cercanas."}
+];
+var pipe=document.getElementById('pipe');
+PASOS.forEach(function(p,i){
+  var d=document.createElement('div');
+  d.className='pstep'; d.id='ps'+i;
+  d.innerHTML='<span class="ic">'+(i+1)+'</span><div><div class="svc">'+p.s+'</div><b>'+p.t+'</b>'+
+              '<div class="small muted">'+p.d+'</div></div>';
+  pipe.appendChild(d);
+});
+
+document.getElementById('enviar').addEventListener('click',function(){
+  var txt=document.getElementById('desc').value.trim();
+  var res=document.getElementById('resultadoRep');
+  res.innerHTML='';
+  PASOS.forEach(function(_,i){ document.getElementById('ps'+i).classList.remove('on'); });
+  var i=0;
+  var iv=setInterval(function(){
+    if(i<PASOS.length){ document.getElementById('ps'+i).classList.add('on'); i++; }
+    else{
+      clearInterval(iv);
+      var cat=CATS[catSel], lugar=TRAMOS[+selL.value].n;
+      res.innerHTML='<div class="note" style="margin-top:.9rem;background:var(--ok-soft);border-color:#bfe3cd">'+
+        '<b>Reporte publicado.</b> Quedó registrado como <b>'+cat.toLowerCase()+'</b> en «'+lugar+'».'+
+        (txt?' El clasificador de texto lo confirmó con 0.88 de confianza.':' Sin descripción escrita.')+
+        ' Se notificó a 3 personas con rutas guardadas cerca.'+
+        '<div class="xsmall muted" style="margin-top:.4rem">Simulación: en la plataforma real este paso lo hacen Cloud Natural Language y Pub/Sub.</div></div>';
+      agregarFeed(cat,lugar);
+    }
+  },420);
+});
+
+var REPORTES=[
+ {c:"Sin alumbrado", l:"Calles internas Col. San Rafael", h:"hace 40 min", v:7},
+ {c:"Robo en transporte", l:"Paradero Cuatro Caminos",     h:"hace 2 h",   v:12},
+ {c:"Acoso",          l:"Puente peatonal Río Hondo",       h:"hace 5 h",   v:9}
+];
+function pintarFeed(){
+  var f=document.getElementById('feed'); f.innerHTML='';
+  REPORTES.forEach(function(r){
+    var d=document.createElement('div');
+    d.className='item';
+    d.innerHTML='<div class="h"><b>'+r.c+'</b><span class="xsmall muted">'+r.h+'</span></div>'+
+      '<div class="small muted">'+r.l+'</div>'+
+      '<div class="xsmall" style="margin-top:.35rem;color:var(--brand2)">✓ confirmado por '+r.v+' personas</div>';
+    f.appendChild(d);
+  });
+}
+function agregarFeed(cat,lugar){ REPORTES.unshift({c:cat,l:lugar,h:"hace un momento",v:1}); pintarFeed(); }
+pintarFeed();
+
+/* ---------------- mis rutas ---------------- */
+var GUARDADAS=[
+ {n:"Casa → Escuela", d:"Naucalpan (Centro) → FES Acatlán", h:"06:40", r:28},
+ {n:"Escuela → Casa", d:"FES Acatlán → Naucalpan (Centro)", h:"21:15", r:64},
+ {n:"Casa → Trabajo", d:"Naucalpan (Centro) → Azcapotzalco", h:"08:10", r:41}
+];
+var sv=document.getElementById('saved');
+GUARDADAS.forEach(function(g,i){
+  var nv=nivel(g.r);
+  var d=document.createElement('div');
+  d.className='item'; d.style.marginBottom='.6rem';
+  d.innerHTML='<div class="h"><b>'+g.n+'</b><span class="badge b-'+nv.c+'"><i class="dot"></i>'+g.r+'/100</span></div>'+
+    '<div class="small muted">'+g.d+' · sale '+g.h+'</div>'+
+    '<label class="xsmall" style="display:flex;align-items:center;gap:.4rem;margin-top:.5rem;font-weight:400;color:var(--ink2)">'+
+    '<input type="checkbox" '+(i===1?'checked':'')+'> Avisarme si pasa algo cerca de esta ruta</label>';
+  sv.appendChild(d);
+});
+
+var sb=document.getElementById('shareBox');
+sb.innerHTML='<div class="item"><div class="h"><b>Compartir con</b><span class="xsmall muted">2 contactos</span></div>'+
+  '<div class="small muted">Mamá · Melanie</div>'+
+  '<button class="btn sec" id="shareBtn" style="margin-top:.6rem;width:100%">Iniciar trayecto compartido</button>'+
+  '<div id="shareMsg"></div></div>';
+document.getElementById('shareBtn').addEventListener('click',function(){
+  var on=this.dataset.on==='1';
+  this.dataset.on=on?'0':'1';
+  this.textContent=on?'Iniciar trayecto compartido':'Detener trayecto compartido';
+  document.getElementById('shareMsg').innerHTML=on?'':
+    '<div class="xsmall" style="margin-top:.55rem;color:var(--brand2)">● Compartiendo ubicación. Se detiene sola al llegar o en 45 min.</div>';
+});
+
+var ALERTAS=[
+ {t:"Reporte confirmado en tu ruta de regreso", d:"Robo en transporte en «Paradero Cuatro Caminos», a 320 m de tu ruta guardada.", h:"hace 2 h", n:'hi'},
+ {t:"Tu ruta de las 21:15 subió de riesgo", d:"El tramo «Puente peatonal Río Hondo» pasó de medio a alto esta semana.", h:"ayer", n:'mid'},
+ {t:"Se actualizaron los datos oficiales", d:"Se cargaron los registros del mes más reciente de la Fiscalía de la CDMX.", h:"hace 2 días", n:'ok'}
+];
+var al=document.getElementById('alerts');
+ALERTAS.forEach(function(a){
+  var d=document.createElement('div');
+  d.className='item';
+  d.innerHTML='<div class="h"><b>'+a.t+'</b><span class="xsmall muted">'+a.h+'</span></div>'+
+    '<div class="small muted" style="margin-top:.2rem">'+a.d+'</div>';
+  d.style.borderLeft='4px solid '+colorDe(a.n);
+  al.appendChild(d);
+});
+
+/* ---------------- gráficas del panel ---------------- */
+function chartHoras(){
+  var vals=[];
+  for(var h=0;h<24;h++){ vals.push(Math.round(factorHora(h)*100 + (h>=19&&h<=22?38:0) + (h>=6&&h<=8?14:0))); }
+  var max=Math.max.apply(null,vals), W=520, H=190, pad=30;
+  var bw=(W-pad*2)/24;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="Gráfica de registros de delitos por hora del día; el pico está entre las 19 y las 22 horas">';
+  s+='<line x1="'+pad+'" y1="'+(H-26)+'" x2="'+(W-pad+6)+'" y2="'+(H-26)+'" stroke="#d6dbe2"/>';
+  vals.forEach(function(v,h){
+    var bh=(v/max)*(H-62);
+    var x=pad+bw*h, y=H-26-bh;
+    var c=(h>=19&&h<=23)||h<=3?'#b0362c':(h>=16?'#d08700':'#17807c');
+    s+='<rect x="'+(x+1.5)+'" y="'+y+'" width="'+(bw-3)+'" height="'+bh+'" rx="2.5" fill="'+c+'" opacity=".85"><title>'+String(h).padStart(2,'0')+':00 — '+v+' registros</title></rect>';
+    if(h%4===0) s+='<text x="'+(x+bw/2)+'" y="'+(H-10)+'" text-anchor="middle" font-size="10" fill="#6b7a8f" font-family="Source Sans 3, sans-serif">'+String(h).padStart(2,'0')+'</text>';
+  });
+  s+='<text x="'+pad+'" y="16" font-size="11" fill="#6b7a8f" font-family="Source Sans 3, sans-serif">registros por hora (simulado)</text>';
+  s+='</svg>';
+  document.getElementById('chartHora').innerHTML=s;
+}
+chartHoras();
+
+function chartZonas(){
+  var Z=[["Paradero Cuatro Caminos",418],["Andador Periférico Norte",352],["Puente peatonal Río Hondo",301],
+         ["Base de microbuses",266],["Calle Mariano Escobedo",214],["Av. Gustavo Baz",187]];
+  var max=Z[0][1], W=520, H=200, lw=210;
+  var s='<svg viewBox="0 0 '+W+' '+H+'" style="width:100%;height:auto" role="img" aria-label="Gráfica de las zonas con más registros; el paradero Cuatro Caminos encabeza la lista">';
+  Z.forEach(function(z,i){
+    var y=16+i*31, bw=((z[1]/max)*(W-lw-40));
+    s+='<text x="0" y="'+(y+12)+'" font-size="11.5" fill="#3d4d63" font-family="Source Sans 3, sans-serif">'+z[0]+'</text>';
+    s+='<rect x="'+lw+'" y="'+y+'" width="'+bw+'" height="17" rx="4" fill="#17807c" opacity="'+(1-i*0.11)+'"/>';
+    s+='<text x="'+(lw+bw+7)+'" y="'+(y+13)+'" font-size="11" font-weight="700" fill="#10514f" font-family="Source Sans 3, sans-serif">'+z[1]+'</text>';
+  });
+  s+='</svg>';
+  document.getElementById('chartZona').innerHTML=s;
+}
+chartZonas();
+
+})();
+</script>
+</body>
+</html>
